@@ -1,0 +1,186 @@
+<!-- https://www.flipbookpdf.net/web/site/378554cf507e3ceccc10cb606535255ab097a8e5FLIPTEST888.pdf.html -->
+<!doctype html>
+<html lang="en">
+<head>
+	<title>Example Catalogue</title>
+	<meta name="description" content="Example Catalogue IKEA ">
+	<meta name="robots" content="noindex, nofollow">
+	<!--  <meta name="viewport" content="width = 1050, user-scalable = no" /> -->
+	<meta name="viewport" content="width=device-width, initial-scale=1.0"> 
+	<link href='https://fonts.googleapis.com/css?family=Indie+Flower|Open+Sans:400,700|Ubuntu:400,700|Great+Vibes' rel='stylesheet' type='text/css'> 
+	<script type="text/javascript" src="extras/jquery.min.1.7.js"></script>
+	<script type="text/javascript" src="extras/jquery-ui-1.8.20.full.min.js"></script>
+	<script type="text/javascript" src="extras/modernizr.2.5.3.min.js"></script>
+	<script type="text/javascript" src="lib/hash.js"></script>
+	<style>
+	.page-wrappper{
+	}
+	</style>
+	<script type="text/javascript">
+	const baseUrl = (window.location.hostname === 'localhost') ? 'http://localhost:3003' : 'https://uat-flipbooks.outlookindia.com';
+	//var p = new URLSearchParams(window.location.search).get('q');
+	function getBookId() {
+	  var p = new URLSearchParams(window.location.search).get('q');
+	  return p || 'cd1e8e98-96c8-457b-8693-dea5cd87c73a';
+	}
+	function getTotalPages(bookId) {
+	  var count = 12;
+	  try {
+		$.ajax({
+		  url: baseUrl + '/count_pages.php?bookId=' + encodeURIComponent(bookId),
+		  type: 'GET', dataType: 'json', async: false, cache: false, timeout: 5000,
+		  success: function(r) {
+			if (typeof r === 'object' && r.totalPages !== undefined) count = parseInt(r.totalPages) || 12;
+			else if (!isNaN(parseInt(r))) count = parseInt(r);
+		  },
+		  error: function() { count = 12; }
+		});
+	  } catch(e) { count = 12; }
+	  return count > 0 ? count : 12;
+	}
+	var bookId = getBookId();
+	var totalPages = getTotalPages(bookId);
+	
+	
+	if (window.innerWidth <= 767) {
+		var flipbookcfg={
+			url: "images/" + bookId + "/",
+			thumburl: "thumbnails/" + bookId + "/",
+			cover: 0,
+			numPages: totalPages,
+			textTip: "Press ESC to exit. Use the keyboard arrows to change the page.",
+			background: "files\/back5.svg",
+			showSlider: "null",
+			showSocial: "null",
+			showformat: "11",
+			companyLogo: "https:\/\/www.ikea.com\/it\/it\/static\/ikea-logo.f88b07ceb5a8c356b7a0fdcc9a563d63.svg",
+			title: "Outlookindia",
+			tagtitle: "Example Catalogue", 
+			description: "", 
+			showDownload: "null",
+			backlink: "#",
+			opacity: "0.1",
+			name: "378554cf507e3ceccc10cb606535255ab097a8e5FLIPTEST888.pdf",
+			direction: "ltr", 
+			flipsound: "null", 
+			widthimg: "360",
+			heightimg: "430"  
+		}; 
+	}else{
+		var flipbookcfg={
+			url: "images/" + bookId + "/",
+			thumburl: "thumbnails/" + bookId + "/",
+			cover: 0,
+			numPages: totalPages,
+			textTip: "Press ESC to exit. Use the keyboard arrows to change the page.",
+			background: "files\/back5.svg",
+			showSlider: "null",
+			showSocial: "null",
+			showformat: "11",
+			companyLogo: "https:\/\/www.ikea.com\/it\/it\/static\/ikea-logo.f88b07ceb5a8c356b7a0fdcc9a563d63.svg",
+			title: "Outlookindia",
+			tagtitle: "Example Catalogue", 
+			description: "", 
+			showDownload: "null",
+			backlink: "#",
+			opacity: "0.1",
+			name: "378554cf507e3ceccc10cb606535255ab097a8e5FLIPTEST888.pdf",
+			direction: "ltr", 
+			flipsound: "null", 
+			widthimg: "1140", // 3307
+			heightimg: "1454"  // 2173
+		};
+	}
+    </script>
+    <style>
+	body {overflow-y: scroll;}
+	::-webkit-scrollbar {width: 8px; }
+	::-webkit-scrollbar-track {background-color: #f1f1f1; }
+	::-webkit-scrollbar-thumb {background-color: #888;}
+	::-webkit-scrollbar-thumb:hover {background-color: #555;}    
+	.logo-backs {opacity: 0.1;}
+	.form-element1 input[type=text], .form-element1 select, .form-element1 textarea {border: 1px solid gray;padding: 5px;min-width: 74px;resize: vertical;}
+	.form-element1 {margin-top: 10px;margin-bottom: 12px;margin-left: 65px;}
+	@media only screen and (max-width: 750px) {
+		.flipbook-title {display:none!important;}
+		.zoom-icon {display:none;}
+		.controls-pdf {right: 20px!important;}  
+		
+		/*.magazine-viewport .container{width:3307px;height:1040px;}
+		.magazine-viewport .magazine{width:3307px;height:1040px;left:-3307px;}
+		.magazine-viewport .page{width:3307px;height:1040px;}
+		.magazine-viewport .previous-button{height:1040px;}*/
+	}
+	#ads {z-index:100; position: fixed; bottom:14px; text-align: center; padding: 2px; width: 100%;}
+	.magazine-viewport .container{width:6614px;height:2173px;}
+	.magazine-viewport .magazine{width:6614px;height:2173px;left:-3307px;}
+	.magazine-viewport .page{width:3307px;height:2173px;}
+	.magazine-viewport .previous-button{height:2173px;}
+	</style>
+</head>
+<body>
+ 
+<div class="logo-backs"></div>
+	<audio id="audio" src="page-flip.mp3"></audio> 
+	<a href="#"><img src="" style="position: absolute;bottom:15px;left: 15px;z-index: 100;height: auto; width: auto; max-width: 16%; max-height: 19%;"></a>
+    
+    <div id="canvas">
+        <!--div class="close-icon"><img src="pics/close.png" style="cursor: pointer;" /></div--> 
+		<div class="controls-pdf">
+			<div class="controlzoom" style="display:none">
+				<a href="#" id="zoomin" style="font-size:16px; color:#808080; text-decoration: none; font-weight:bold"><img src="pics/zoomin.png" /></a>
+				<a href="#" id="zoomout" style="font-size:16px; color:#808080; text-decoration: none; font-weight:bold"><img src="pics/zoomout.png" /></a>
+			</div>
+			<!-- a href="files/378554cf507e3ceccc10cb606535255ab097a8e5FLIPTEST888.pdf" target="_blank" ><img class="down-pdf" src="down-pdf.png" /></a -->
+			<div class="zoom-icon zoom-icon-in"></div>
+			<input type="image" class="fs" src="pics/fs.png" onclick="openFullscreen();"/>
+			<a href="#" id="prev"></a>
+			<a href="#" id="next"></a>
+		</div> 
+        <div class="magazine-viewport" id="flipfull">  
+            <div class="container">
+                <div class="magazine"> 
+                    <div ignore="1" class="next-button"></div>
+                    <div ignore="1" class="previous-button"></div>
+                </div>
+            </div>
+            <div class="bottom">
+                <div id="slider-bar" class="turnjs-slider">
+					<div id="slider"></div>
+                </div>
+            </div>
+        </div>
+    </div> 
+
+
+    <script type="text/javascript">
+    $('.modal-config').fadeIn();
+    </script> 
+    <script type="text/javascript" src="js/core5.js"></script>
+    <script type="text/javascript">
+        yepnope({
+            test: Modernizr.csstransforms,
+            yep: ['lib/turn.min.js'],
+            nope: ['lib/turn.html4.min.js', 'jquery.ui.html4.css'],
+            both: ['lib/zoom.min.js', 'css/jquery.ui.css', 'js/magazinenolink.js', 'css/style.css'],
+            complete: loadApp
+        });
+    </script> 
+	<script>
+	var elem = document.getElementById("flipfull");
+	function openFullscreen() {
+	  if (elem.requestFullscreen) {
+		elem.requestFullscreen();
+	  } else if (elem.mozRequestFullScreen) { /* Firefox */
+		elem.mozRequestFullScreen();
+	  } else if (elem.webkitRequestFullscreen) { /* Chrome, Safari & Opera */
+		elem.webkitRequestFullscreen();
+	  } else if (elem.msRequestFullscreen) { /* IE/Edge */
+		elem.msRequestFullscreen();
+	  } else if (elem.webkitEnterFullscreen) {
+		   elem.webkitEnterFullscreen(); //for iphone this code worked
+	  }
+	}
+	</script>
+</body>
+</html>
